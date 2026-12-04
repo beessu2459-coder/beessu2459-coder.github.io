@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://beessu2459-coder.github.io/sitemap.xml
