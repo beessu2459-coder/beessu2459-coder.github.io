@@ -17,35 +17,41 @@
 <meta name="naver-site-verification" content="308c90cec3441c7740fc66bf5736bdbe3e8559db">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
-  :root { --fg:#111; --muted:#666; --line:#e5e5e5; --bg2:#f7f7f8; --accent:#2f6fed; --dc:#5865f2; }
+  :root { --fg:#1b1b2f; --muted:#5d5d78; --line:#ffffffb0; --bg2:#ffffff80; --accent:#6a4cff; --dc:#5865f2;
+    --grad:linear-gradient(120deg,#7b5cff,#ff5ca8 55%,#ffb35c); }
   * { box-sizing:border-box; }
-  body { margin:0; color:var(--fg); background:#fff; line-height:1.7; font-size:15px;
-    font-family:Pretendard,"Malgun Gothic",sans-serif; }
+  body { margin:0; min-height:100vh; color:var(--fg); line-height:1.7; font-size:15px;
+    font-family:Pretendard,"Malgun Gothic",sans-serif;
+    background:radial-gradient(circle at 10% 0%,#d9ccff 0,#0000 45%), radial-gradient(circle at 95% 20%,#ffd0e6 0,#0000 45%),
+      radial-gradient(circle at 50% 100%,#ffe3c4 0,#0000 50%), #f4f1ff; background-attachment:fixed; }
   a { color:var(--accent); }
 
-  header { position:sticky; top:0; z-index:9; background:#fffe; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header { position:sticky; top:0; z-index:9; background:#ffffff70; backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
   nav { max-width:960px; margin:auto; display:flex; flex-wrap:wrap; gap:4px; padding:10px 20px; align-items:center; }
   nav b { margin-right:auto; font-size:17px; }
   nav a { color:var(--muted); text-decoration:none; padding:6px 12px; border-radius:8px; }
   nav a:hover { background:var(--bg2); }
-  nav a.on { color:var(--fg); font-weight:600; background:var(--bg2); }
+  nav b { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  nav a.on { color:#fff; font-weight:600; background:var(--grad); }
 
   main { max-width:960px; margin:auto; padding:0 20px; }
   section { padding:48px 0; }
   h1 { font-size:clamp(28px,5vw,44px); line-height:1.3; margin:0 0 12px; letter-spacing:-.02em; }
   h2 { font-size:22px; margin:0 0 20px; letter-spacing:-.01em; }
   .hero { padding:80px 0 56px; }
+  .hero h1 span { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .hero p { color:var(--muted); margin:0 0 28px; font-size:17px; }
   .btns { display:flex; gap:10px; flex-wrap:wrap; }
 
-  .btn { display:inline-block; padding:11px 22px; font:inherit; font-weight:600; color:#fff; background:var(--fg);
-    border:0; border-radius:10px; text-decoration:none; cursor:pointer; }
+  .btn { display:inline-block; padding:11px 22px; font:inherit; font-weight:600; color:#fff; background:var(--grad);
+    border:0; box-shadow:0 6px 20px #ff5ca840; border-radius:10px; text-decoration:none; cursor:pointer; }
   .btn:hover { opacity:.85; }
   .btn.ghost { color:var(--fg); background:var(--bg2); }
-  .btn.dc { background:var(--dc); }
+  .btn.dc { background:linear-gradient(120deg,#5865f2,#8a5cff); box-shadow:0 6px 20px #5865f240; }
   .btn:disabled { opacity:.4; cursor:default; }
 
-  .card { border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card { border:1px solid var(--line); border-radius:16px; padding:20px; background:#ffffff99; backdrop-filter:blur(8px); box-shadow:0 8px 30px #7b5cff18; }
+  .card h3::before { content:""; display:block; width:28px; height:4px; border-radius:4px; background:var(--grad); margin-bottom:10px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
   .card h3 { margin:0 0 6px; font-size:16px; }
   .card p { margin:0; color:var(--muted); font-size:14px; }
@@ -55,7 +61,7 @@
   @media (max-width:760px) { .split { grid-template-columns:1fr; } }
   form { display:grid; gap:14px; }
   label { display:grid; gap:6px; font-size:14px; font-weight:600; }
-  input, select, textarea { font:inherit; font-weight:400; padding:10px 12px; border:1px solid var(--line); border-radius:10px; outline:none; background:#fff; }
+  input, select, textarea { font:inherit; font-weight:400; padding:10px 12px; border:1px solid #ddd6ff; border-radius:10px; outline:none; background:#ffffffcc; }
   input:focus, select:focus, textarea:focus { border-color:var(--accent); }
   textarea { min-height:150px; resize:vertical; }
   small, .muted { color:var(--muted); }
@@ -75,7 +81,7 @@
 <main>
 <section class="tab" id="home">
   <div class="hero">
-    <h1>마인크래프트 외주 제작</h1>
+    <h1>마인크래프트 <span>외주 제작</span></h1>
     <p>플러그인 · 모드 · 스크립트 · 서버 구축 — 방송 컨텐츠부터 서버 운영까지</p>
     <div class="btns">
       <a class="btn" href="#order">의뢰 신청하기</a>
