@@ -64,10 +64,6 @@
   .slot { width:40px; height:40px; flex:none; display:grid; place-items:center; font-size:22px;
     background:#8b8b8b; box-shadow:inset 2px 2px #373737, inset -2px -2px #fff; }
 
-  table { width:100%; border-collapse:collapse; }
-  td, th { padding:12px 14px; border-bottom:2px solid #8b8b8b; text-align:left; }
-  tr:last-child td { border:0; }
-  th { color:#555; }
   ol.steps { padding-left:24px; margin:0; }
   ol.steps li { margin:6px 0; }
 
@@ -84,7 +80,7 @@
 <body>
 <header><nav>
   <b>⛏ 마크 외주</b>
-  <a href="#work">작업 분야</a><a href="#price">가격</a><a href="#order">의뢰하기</a>
+  <a href="#work">작업 분야</a><a href="#process">진행 방식</a><a href="#order">의뢰하기</a>
 </nav></header>
 
 <section class="hero" style="max-width:none">
@@ -105,25 +101,15 @@
 </section>
 
 
-<section id="price">
-  <h2>가격 안내</h2>
-  <div class="panel">
-    <table>
-      <tr><th>종류</th><th>예시</th><th>가격</th></tr>
-      <tr><td>간단 수정</td><td>버그 수정, 기능 1개 추가</td><td>XX,000원~</td></tr>
-      <tr><td>소형</td><td>미니게임 1종, 명령어·GUI 플러그인</td><td>XX,000원~</td></tr>
-      <tr><td>중형</td><td>방송 컨텐츠 1편 분량, 모드+플러그인 연동</td><td>XXX,000원~</td></tr>
-      <tr><td>대형</td><td>장기 서버 컨텐츠, 대형 시스템</td><td>협의</td></tr>
-    </table>
-  </div>
-  <h2 style="margin-top:48px">진행 방식</h2>
+<section id="process">
+  <h2>진행 방식</h2>
   <div class="panel">
     <ol class="steps">
       <li><b>의뢰 신청</b> — 아래 양식 작성</li>
-      <li><b>상담 · 견적</b> — 디스코드로 연락드려 내용 확정</li>
-      <li><b>선금 50%</b> 후 작업 시작</li>
+      <li><b>상담</b> — 디스코드로 연락드려 내용 확정</li>
+      <li><b>작업 시작</b></li>
       <li><b>중간 확인 · 수정</b></li>
-      <li><b>완료 · 잔금</b> — 납품 후 1주일 무상 버그 수정</li>
+      <li><b>완료</b> — 납품 후 1주일 무상 버그 수정</li>
     </ol>
   </div>
 </section>
@@ -138,7 +124,6 @@
       </select>
     </label>
     <label>마크 버전 / 서버 종류<input name="version" placeholder="예: 1.21.4 Paper, 1.20.1 Forge" maxlength="100"></label>
-    <label>예산<input name="budget" placeholder="예: 10만원 내외" maxlength="100"></label>
     <label>희망 마감일<input name="due" type="date"></label>
     <label>내용 *<textarea name="desc" required maxlength="1800" placeholder="어떤 컨텐츠인지, 꼭 필요한 기능, 참고 영상 링크 등"></textarea></label>
     <button class="btn" type="submit">신청 보내기</button>
@@ -171,7 +156,6 @@ document.getElementById("f").onsubmit = async e => {
           fields: [
             { name: "디스코드", value: d.discord, inline: true },
             { name: "버전", value: d.version || "-", inline: true },
-            { name: "예산", value: d.budget || "-", inline: true },
             { name: "마감", value: d.due || "-", inline: true },
             { name: "내용", value: d.desc }
           ],
