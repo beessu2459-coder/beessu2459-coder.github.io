@@ -124,7 +124,6 @@
       </select>
     </label>
     <label>마크 버전 / 서버 종류<input name="version" placeholder="예: 1.21.4 Paper, 1.20.1 Forge" maxlength="100"></label>
-    <label>희망 마감일<input name="due" type="date"></label>
     <label>내용 *<textarea name="desc" required maxlength="1800" placeholder="어떤 컨텐츠인지, 꼭 필요한 기능, 참고 영상 링크 등"></textarea></label>
     <button class="btn" type="submit">신청 보내기</button>
     <div id="msg"></div>
@@ -156,7 +155,6 @@ document.getElementById("f").onsubmit = async e => {
           fields: [
             { name: "디스코드", value: d.discord, inline: true },
             { name: "버전", value: d.version || "-", inline: true },
-            { name: "마감", value: d.due || "-", inline: true },
             { name: "내용", value: d.desc }
           ],
           timestamp: new Date().toISOString()
