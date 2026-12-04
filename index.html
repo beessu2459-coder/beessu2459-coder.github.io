@@ -45,7 +45,7 @@
     transform:rotate(-20deg); animation:pulse .5s ease-in-out infinite alternate; white-space:nowrap; }
   @keyframes pulse { to { transform:rotate(-20deg) scale(1.12); } }
 
-  section { max-width:1000px; margin:auto; padding:56px 20px; }
+  section { max-width:1000px; margin:auto; padding:56px 20px; scroll-margin-top:50px; }
   h2 { font-size:26px; margin:0 0 24px; color:#ffff55; text-shadow:3px 3px 0 #3f3f00; }
 
   /* 마크 버튼 */
@@ -53,6 +53,8 @@
     background:linear-gradient(#0000,#0003), url(img/stone.png); background-size:auto, 64px;
     border:2px solid #000; box-shadow:inset 2px 2px #ffffff60, inset -2px -4px #0006; }
   .btn:hover { border-color:#fff; color:#ffffa0; }
+  .btn.dc { background:linear-gradient(#0000,#0003), #5865f2; }
+  .btn.dc:hover { color:#fff; filter:brightness(1.1); }
   .btn:disabled { color:#a0a0a0; filter:grayscale(1) brightness(.7); cursor:default; }
 
   /* 인벤토리 창 같은 패널 */
@@ -74,20 +76,30 @@
   input:focus, select:focus, textarea:focus { border-color:#fff; }
   textarea { min-height:140px; resize:vertical; }
   #msg { min-height:1.5em; }
+  .dc-card { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+  .dc-card .icon { width:72px; height:72px; flex:none; display:grid; place-items:center; font-size:38px;
+    background:#5865f2; box-shadow:inset 3px 3px #ffffff60, inset -3px -3px #0006; }
+  .dc-card .txt { flex:1; min-width:220px; }
+  .dc-card h3 { margin:0 0 4px; font-size:18px; }
+  .dc-card ol { margin:8px 0 0; padding-left:22px; font-size:14px; }
+  .hero .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
   footer { text-align:center; font-size:13px; padding:28px; background:url(img/stone.png); background-size:64px; border-top:4px solid #000; }
 </style>
 </head>
 <body>
 <header><nav>
   <b>⛏ 마크 외주</b>
-  <a href="#work">작업 분야</a><a href="#process">진행 방식</a><a href="#order">의뢰하기</a>
+  <a href="#work">작업 분야</a><a href="#process">진행 방식</a><a href="#order">의뢰하기</a><a href="#discord">디스코드</a>
 </nav></header>
 
 <section class="hero" style="max-width:none">
   <span class="splash">의뢰 환영!</span>
   <h1>마인크래프트 외주 제작<br>상상한 컨텐츠, 그대로</h1>
   <p>플러그인 · 모드 · 스크립트 · 서버 구축 — 방송 컨텐츠부터 서버 운영까지</p>
-  <a class="btn" href="#order">의뢰 신청하기</a>
+  <div class="btns">
+    <a class="btn" href="#order">의뢰 신청하기</a>
+    <a class="btn dc" href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">💬 디스코드 서버</a>
+  </div>
 </section>
 
 <section id="work">
@@ -114,6 +126,23 @@
   </div>
 </section>
 
+<section id="discord">
+  <h2>디스코드 서버</h2>
+  <div class="panel dc-card">
+    <div class="icon">💬</div>
+    <div class="txt">
+      <h3>꿀공월드 디스코드</h3>
+      <p style="margin:0">문의 · 상담 · 후기를 디스코드에서 나눠요. 여기서 바로 외주 신청 티켓도 열 수 있어요.</p>
+      <ol>
+        <li>아래 버튼으로 서버 입장</li>
+        <li><b>#📢공지</b>를 읽고 ✅ 누르기</li>
+        <li><b>#🎫외주신청-티켓</b>에서 <b>외주 신청하기</b> 버튼 누르기</li>
+      </ol>
+    </div>
+    <a class="btn dc" href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">서버 입장하기</a>
+  </div>
+</section>
+
 <section id="order">
   <h2>의뢰 신청</h2>
   <form id="f">
@@ -126,11 +155,12 @@
     <label>마크 버전 / 서버 종류<input name="version" placeholder="예: 1.21.4 Paper, 1.20.1 Forge" maxlength="100"></label>
     <label>내용 *<textarea name="desc" required maxlength="1800" placeholder="어떤 컨텐츠인지, 꼭 필요한 기능, 참고 영상 링크 등"></textarea></label>
     <button class="btn" type="submit">신청 보내기</button>
+    <small>디스코드가 편하면 <a href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">디스코드 서버</a>의 #🎫외주신청-티켓에서 신청해도 돼요.</small>
     <div id="msg"></div>
   </form>
 </section>
 
-<footer>© 마크 외주 · 마인크래프트 플러그인 · 모드 · 스크립트 제작 · 문의는 디스코드로<br>
+<footer>© 마크 외주 · 마인크래프트 플러그인 · 모드 · 스크립트 제작 · 문의는 <a href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">디스코드</a>로<br>
   <small>Mojang · Microsoft 와 관련 없는 개인 외주입니다.</small></footer>
 
 <script>
