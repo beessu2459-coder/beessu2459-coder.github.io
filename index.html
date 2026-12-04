@@ -15,155 +15,139 @@
 <link rel="canonical" href="https://beessu2459-coder.github.io/">
 <meta property="og:url" content="https://beessu2459-coder.github.io/">
 <meta name="naver-site-verification" content="308c90cec3441c7740fc66bf5736bdbe3e8559db">
-<!-- 여기에 구글 서치콘솔 인증 meta 태그 붙여넣기 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
-  :root { --shadow:2px 2px 0 #3f3f3f; }
+  :root { --fg:#111; --muted:#666; --line:#e5e5e5; --bg2:#f7f7f8; --accent:#2f6fed; --dc:#5865f2; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    margin:0; color:#fff; line-height:1.7; font-size:15px;
-    font-family:"Galmuri11","Malgun Gothic",sans-serif; text-shadow:var(--shadow);
-    background:linear-gradient(#0009,#0009), url(img/dirt.png); background-size:auto, 64px;
-    image-rendering:pixelated;
-  }
-  a { color:#55ffff; }
+  body { margin:0; color:var(--fg); background:#fff; line-height:1.7; font-size:15px;
+    font-family:Pretendard,"Malgun Gothic",sans-serif; }
+  a { color:var(--accent); }
 
-  /* 상단 바: 돌 */
-  header { position:sticky; top:0; z-index:9; background:url(img/stone.png); background-size:64px; border-bottom:4px solid #000; box-shadow:inset 0 -4px #555; }
-  nav { max-width:1000px; margin:auto; display:flex; flex-wrap:wrap; gap:6px 18px; padding:12px 20px; align-items:center; }
-  nav b { margin-right:auto; font-size:18px; }
-  nav a { color:#fff; text-decoration:none; }
-  nav a:hover { color:#ffff55; }
+  header { position:sticky; top:0; z-index:9; background:#fffe; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav { max-width:960px; margin:auto; display:flex; flex-wrap:wrap; gap:4px; padding:10px 20px; align-items:center; }
+  nav b { margin-right:auto; font-size:17px; }
+  nav a { color:var(--muted); text-decoration:none; padding:6px 12px; border-radius:8px; }
+  nav a:hover { background:var(--bg2); }
+  nav a.on { color:var(--fg); font-weight:600; background:var(--bg2); }
 
-  /* 히어로: 하늘 + 풀 블록 땅 */
-  .hero { position:relative; text-align:center; padding:96px 20px 140px;
-    background:url(img/grass_side.png) bottom/64px repeat-x, linear-gradient(#78a7ff, #b9d3ff); }
-  .hero h1 { font-size:clamp(26px,5vw,46px); margin:0 0 12px; line-height:1.3; text-shadow:4px 4px 0 #3f3f3f; }
-  .hero p { margin:0 0 28px; }
-  .splash { position:absolute; top:70px; left:50%; margin-left:min(260px,28vw); color:#ffff55; text-shadow:2px 2px 0 #3f3f00;
-    transform:rotate(-20deg); animation:pulse .5s ease-in-out infinite alternate; white-space:nowrap; }
-  @keyframes pulse { to { transform:rotate(-20deg) scale(1.12); } }
+  main { max-width:960px; margin:auto; padding:0 20px; }
+  section { padding:48px 0; }
+  h1 { font-size:clamp(28px,5vw,44px); line-height:1.3; margin:0 0 12px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:0 0 20px; letter-spacing:-.01em; }
+  .hero { padding:80px 0 56px; }
+  .hero p { color:var(--muted); margin:0 0 28px; font-size:17px; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; }
 
-  section { max-width:1000px; margin:auto; padding:56px 20px; scroll-margin-top:50px; }
-  h2 { font-size:26px; margin:0 0 24px; color:#ffff55; text-shadow:3px 3px 0 #3f3f00; }
+  .btn { display:inline-block; padding:11px 22px; font:inherit; font-weight:600; color:#fff; background:var(--fg);
+    border:0; border-radius:10px; text-decoration:none; cursor:pointer; }
+  .btn:hover { opacity:.85; }
+  .btn.ghost { color:var(--fg); background:var(--bg2); }
+  .btn.dc { background:var(--dc); }
+  .btn:disabled { opacity:.4; cursor:default; }
 
-  /* 마크 버튼 */
-  .btn { display:inline-block; padding:12px 30px; font:inherit; font-size:17px; color:#fff; text-shadow:var(--shadow); text-decoration:none; cursor:pointer;
-    background:linear-gradient(#0000,#0003), url(img/stone.png); background-size:auto, 64px;
-    border:2px solid #000; box-shadow:inset 2px 2px #ffffff60, inset -2px -4px #0006; }
-  .btn:hover { border-color:#fff; color:#ffffa0; }
-  .btn.dc { background:linear-gradient(#0000,#0003), #5865f2; }
-  .btn.dc:hover { color:#fff; filter:brightness(1.1); }
-  .btn:disabled { color:#a0a0a0; filter:grayscale(1) brightness(.7); cursor:default; }
+  .card { border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  ol { padding-left:22px; margin:0; } li { margin:4px 0; }
 
-  /* 인벤토리 창 같은 패널 */
-  .panel { background:#c6c6c6; color:#3f3f3f; text-shadow:none; border:2px solid #000;
-    box-shadow:inset 4px 4px #fff, inset -4px -4px #555; padding:20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
-  .card h3 { margin:0 0 6px; font-size:16px; display:flex; align-items:center; gap:10px; }
-  .card p { margin:0; font-size:13px; }
-  .slot { width:40px; height:40px; flex:none; display:grid; place-items:center; font-size:22px;
-    background:#8b8b8b; box-shadow:inset 2px 2px #373737, inset -2px -2px #fff; }
-
-  ol.steps { padding-left:24px; margin:0; }
-  ol.steps li { margin:6px 0; }
-
-  form { display:grid; gap:14px; max-width:640px; }
-  label { display:grid; gap:6px; font-size:14px; }
-  /* 마크 입력창 */
-  input, select, textarea { background:#000; border:2px solid #a0a0a0; color:#fff; padding:10px 12px; font:inherit; outline:none; }
-  input:focus, select:focus, textarea:focus { border-color:#fff; }
-  textarea { min-height:140px; resize:vertical; }
+  .split { display:grid; grid-template-columns:1fr 300px; gap:28px; align-items:start; }
+  @media (max-width:760px) { .split { grid-template-columns:1fr; } }
+  form { display:grid; gap:14px; }
+  label { display:grid; gap:6px; font-size:14px; font-weight:600; }
+  input, select, textarea { font:inherit; font-weight:400; padding:10px 12px; border:1px solid var(--line); border-radius:10px; outline:none; background:#fff; }
+  input:focus, select:focus, textarea:focus { border-color:var(--accent); }
+  textarea { min-height:150px; resize:vertical; }
+  small, .muted { color:var(--muted); }
   #msg { min-height:1.5em; }
-  .dc-card { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
-  .dc-card .icon { width:72px; height:72px; flex:none; display:grid; place-items:center; font-size:38px;
-    background:#5865f2; box-shadow:inset 3px 3px #ffffff60, inset -3px -3px #0006; }
-  .dc-card .txt { flex:1; min-width:220px; }
-  .dc-card h3 { margin:0 0 4px; font-size:18px; }
-  .dc-card ol { margin:8px 0 0; padding-left:22px; font-size:14px; }
-  .hero .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  footer { text-align:center; font-size:13px; padding:28px; background:url(img/stone.png); background-size:64px; border-top:4px solid #000; }
+
+  footer { text-align:center; font-size:13px; color:var(--muted); padding:32px 20px; border-top:1px solid var(--line); margin-top:40px; }
 </style>
 </head>
 <body>
+<!-- 탭 추가하는 법: nav 에 <a href="#portfolio">포트폴리오</a> 한 줄 + main 에 <section class="tab" id="portfolio">...</section> -->
 <header><nav>
-  <b>⛏ 마크 외주</b>
-  <a href="#work">작업 분야</a><a href="#process">진행 방식</a><a href="#order">의뢰하기</a><a href="#discord">디스코드</a>
+  <b>마크 외주</b>
+  <a href="#home">홈</a>
+  <a href="#order">의뢰하기</a>
 </nav></header>
 
-<section class="hero" style="max-width:none">
-  <span class="splash">의뢰 환영!</span>
-  <h1>마인크래프트 외주 제작<br>상상한 컨텐츠, 그대로</h1>
-  <p>플러그인 · 모드 · 스크립트 · 서버 구축 — 방송 컨텐츠부터 서버 운영까지</p>
-  <div class="btns">
-    <a class="btn" href="#order">의뢰 신청하기</a>
-    <a class="btn dc" href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">💬 디스코드 서버</a>
+<main>
+<section class="tab" id="home">
+  <div class="hero">
+    <h1>마인크래프트 외주 제작</h1>
+    <p>플러그인 · 모드 · 스크립트 · 서버 구축 — 방송 컨텐츠부터 서버 운영까지</p>
+    <div class="btns">
+      <a class="btn" href="#order">의뢰 신청하기</a>
+      <a class="btn dc" href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">디스코드 서버</a>
+    </div>
   </div>
-</section>
 
-<section id="work">
   <h2>작업 분야</h2>
   <div class="grid">
-    <div class="panel card"><h3><span class="slot">🔌</span>플러그인</h3><p>Paper / Spigot. 미니게임, 경제, GUI, 커스텀 아이템, 하이브리드(Mohist) 호환</p></div>
-    <div class="panel card"><h3><span class="slot">🧩</span>모드</h3><p>Fabric / Forge. 커스텀 HUD·화면, 몹, 코블몬 애드온, 서버-클라 연동</p></div>
-    <div class="panel card"><h3><span class="slot">📜</span>Skript</h3><p>컨텐츠용 스크립트 제작, 기존 스크립트 버그 수정·최적화</p></div>
-    <div class="panel card"><h3><span class="slot">🖥</span>서버 구축</h3><p>Paper · Fabric · Forge 서버 세팅, 플러그인·모드 구성, 컨텐츠용 서버 준비</p></div>
+    <div class="card"><h3>플러그인</h3><p>Paper / Spigot. 미니게임, 경제, GUI, 커스텀 아이템, 하이브리드(Mohist) 호환</p></div>
+    <div class="card"><h3>모드</h3><p>Fabric / Forge. 커스텀 HUD·화면, 몹, 코블몬 애드온, 서버-클라 연동</p></div>
+    <div class="card"><h3>Skript</h3><p>컨텐츠용 스크립트 제작, 기존 스크립트 버그 수정·최적화</p></div>
+    <div class="card"><h3>서버 구축</h3><p>Paper · Fabric · Forge 서버 세팅, 플러그인·모드 구성, 컨텐츠용 서버 준비</p></div>
   </div>
-</section>
 
-
-<section id="process">
-  <h2>진행 방식</h2>
-  <div class="panel">
-    <ol class="steps">
-      <li><b>의뢰 신청</b> — 아래 양식 작성</li>
+  <section>
+    <h2>진행 방식</h2>
+    <ol>
+      <li><b>의뢰 신청</b> — 신청서 또는 디스코드 티켓</li>
       <li><b>상담</b> — 디스코드로 연락드려 내용 확정</li>
       <li><b>작업 시작</b></li>
       <li><b>중간 확인 · 수정</b></li>
       <li><b>완료</b> — 납품 후 1주일 무상 버그 수정</li>
     </ol>
-  </div>
+  </section>
 </section>
 
-<section id="discord">
-  <h2>디스코드 서버</h2>
-  <div class="panel dc-card">
-    <div class="icon">💬</div>
-    <div class="txt">
-      <h3>꿀공월드 디스코드</h3>
-      <p style="margin:0">문의 · 상담 · 후기를 디스코드에서 나눠요. 여기서 바로 외주 신청 티켓도 열 수 있어요.</p>
-      <ol>
-        <li>아래 버튼으로 서버 입장</li>
-        <li><b>#📢공지</b>를 읽고 ✅ 누르기</li>
-        <li><b>#🎫외주신청-티켓</b>에서 <b>외주 신청하기</b> 버튼 누르기</li>
-      </ol>
-    </div>
-    <a class="btn dc" href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">서버 입장하기</a>
-  </div>
-</section>
-
-<section id="order">
+<section class="tab" id="order" hidden>
   <h2>의뢰 신청</h2>
-  <form id="f">
-    <label>디스코드 아이디 (연락받을 곳) *<input name="discord" required maxlength="100"></label>
-    <label>작업 종류 *
-      <select name="kind" required>
-        <option>플러그인</option><option>모드</option><option>Skript</option><option>서버 구축</option>
-      </select>
-    </label>
-    <label>마크 버전 / 서버 종류<input name="version" placeholder="예: 1.21.4 Paper, 1.20.1 Forge" maxlength="100"></label>
-    <label>내용 *<textarea name="desc" required maxlength="1800" placeholder="어떤 컨텐츠인지, 꼭 필요한 기능, 참고 영상 링크 등"></textarea></label>
-    <button class="btn" type="submit">신청 보내기</button>
-    <small>디스코드가 편하면 <a href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">디스코드 서버</a>의 #🎫외주신청-티켓에서 신청해도 돼요.</small>
-    <div id="msg"></div>
-  </form>
-</section>
+  <div class="split">
+    <form id="f">
+      <label>디스코드 아이디 (연락받을 곳) *<input name="discord" required maxlength="100"></label>
+      <label>작업 종류 *
+        <select name="kind" required>
+          <option>플러그인</option><option>모드</option><option>Skript</option><option>서버 구축</option>
+        </select>
+      </label>
+      <label>마크 버전 / 서버 종류<input name="version" placeholder="예: 1.21.4 Paper, 1.20.1 Forge" maxlength="100"></label>
+      <label>내용 *<textarea name="desc" required maxlength="1800" placeholder="어떤 컨텐츠인지, 꼭 필요한 기능, 참고 영상 링크 등"></textarea></label>
+      <div><button class="btn" type="submit">신청 보내기</button></div>
+      <div id="msg"></div>
+    </form>
 
-<footer>© 마크 외주 · 마인크래프트 플러그인 · 모드 · 스크립트 제작 · 문의는 <a href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">디스코드</a>로<br>
-  <small>Mojang · Microsoft 와 관련 없는 개인 외주입니다.</small></footer>
+    <div class="card">
+      <h3>디스코드로 신청하기</h3>
+      <p>문의 · 상담 · 후기는 디스코드 서버 <b>꿀공월드</b>에서 나눠요.</p>
+      <ol class="muted" style="font-size:14px;margin:10px 0 16px">
+        <li>서버 입장</li>
+        <li><b>#📢공지</b> 읽고 ✅ 누르기</li>
+        <li><b>#🎫외주신청-티켓</b>에서 <b>외주 신청하기</b></li>
+      </ol>
+      <a class="btn dc" href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">서버 입장하기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 마크 외주 · 문의는 <a href="https://discord.gg/wesP2zc5Gc" target="_blank" rel="noopener">디스코드</a>로<br>
+  Mojang · Microsoft 와 관련 없는 개인 외주입니다.</footer>
 
 <script>
+// 탭: 주소 #id 에 맞는 section.tab 하나만 보여줌
+const tabs = [...document.querySelectorAll(".tab")];
+function showTab() {
+  const t = tabs.find(s => "#" + s.id === location.hash) || tabs[0];
+  tabs.forEach(s => s.hidden = s !== t);
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + t.id));
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", showTab);
+showTab();
+
 // ponytail: 정적 사이트라 웹훅 주소가 페이지에 그대로 보임 → 스팸 가능. 문제되면 Cloudflare Worker 등 서버 하나 끼우기
 const WEBHOOK = "https://discord.com/api/webhooks/1578468204294971433/zVP2HorPislWkl_0dNImOrfYRKnwTiqZrVTADZKtMqUcKJhmpzgCfydp2Fk52t8KH4oq";
 
