@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마인크래프트 외주 제작 | 플러그인 · 모드 · 스크립트 · 맵 (마크 외주)</title>
+<meta name="description" content="마인크래프트(마크) 외주 제작. 플러그인, 모드, Skript 스크립트, 맵·건축, 모델링을 방송 컨텐츠부터 서버 운영까지 맞춤 제작합니다. Paper · Fabric · Forge · 코블몬.">
+<meta name="keywords" content="마인크래프트 외주, 마크 외주, 마크 플러그인 제작, 마크 모드 제작, 스크립트 외주, Skript 외주, 마크 맵 제작, 마크 컨텐츠 제작, 마크 서버 제작">
+<meta name="robots" content="index, follow">
+<!-- 링크 공유 미리보기 (카톡·디스코드) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="마인크래프트 외주 제작 | 플러그인 · 모드 · 스크립트 · 맵">
+<meta property="og:description" content="방송 컨텐츠부터 서버 운영까지, 마크 컨텐츠를 맞춤 제작합니다.">
+<meta property="og:locale" content="ko_KR">
+<!-- 사이트 올린 뒤 추가: <link rel="canonical" href="https://내주소/">, og:url, og:image,
+     구글 서치콘솔 / 네이버 서치어드바이저 인증 meta 태그 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<style>
+  :root { --shadow:2px 2px 0 #3f3f3f; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; color:#fff; line-height:1.7; font-size:15px;
+    font-family:"Galmuri11","Malgun Gothic",sans-serif; text-shadow:var(--shadow);
+    background:linear-gradient(#0009,#0009), url(img/dirt.png); background-size:auto, 64px;
+    image-rendering:pixelated;
+  }
+  a { color:#55ffff; }
+
+  /* 상단 바: 돌 */
+  header { position:sticky; top:0; z-index:9; background:url(img/stone.png); background-size:64px; border-bottom:4px solid #000; box-shadow:inset 0 -4px #555; }
+  nav { max-width:1000px; margin:auto; display:flex; flex-wrap:wrap; gap:6px 18px; padding:12px 20px; align-items:center; }
+  nav b { margin-right:auto; font-size:18px; }
+  nav a { color:#fff; text-decoration:none; }
+  nav a:hover { color:#ffff55; }
+
+  /* 히어로: 하늘 + 풀 블록 땅 */
+  .hero { position:relative; text-align:center; padding:96px 20px 140px;
+    background:url(img/grass_side.png) bottom/64px repeat-x, linear-gradient(#78a7ff, #b9d3ff); }
+  .hero h1 { font-size:clamp(26px,5vw,46px); margin:0 0 12px; line-height:1.3; text-shadow:4px 4px 0 #3f3f3f; }
+  .hero p { margin:0 0 28px; }
+  .splash { position:absolute; top:70px; left:50%; margin-left:min(260px,28vw); color:#ffff55; text-shadow:2px 2px 0 #3f3f00;
+    transform:rotate(-20deg); animation:pulse .5s ease-in-out infinite alternate; white-space:nowrap; }
+  @keyframes pulse { to { transform:rotate(-20deg) scale(1.12); } }
+
+  section { max-width:1000px; margin:auto; padding:56px 20px; }
+  h2 { font-size:26px; margin:0 0 24px; color:#ffff55; text-shadow:3px 3px 0 #3f3f00; }
+
+  /* 마크 버튼 */
+  .btn { display:inline-block; padding:12px 30px; font:inherit; font-size:17px; color:#fff; text-shadow:var(--shadow); text-decoration:none; cursor:pointer;
+    background:linear-gradient(#0000,#0003), url(img/stone.png); background-size:auto, 64px;
+    border:2px solid #000; box-shadow:inset 2px 2px #ffffff60, inset -2px -4px #0006; }
+  .btn:hover { border-color:#fff; color:#ffffa0; }
+  .btn:disabled { color:#a0a0a0; filter:grayscale(1) brightness(.7); cursor:default; }
+
+  /* 인벤토리 창 같은 패널 */
+  .panel { background:#c6c6c6; color:#3f3f3f; text-shadow:none; border:2px solid #000;
+    box-shadow:inset 4px 4px #fff, inset -4px -4px #555; padding:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card h3 { margin:0 0 6px; font-size:16px; display:flex; align-items:center; gap:10px; }
+  .card p { margin:0; font-size:13px; }
+  .slot { width:40px; height:40px; flex:none; display:grid; place-items:center; font-size:22px;
+    background:#8b8b8b; box-shadow:inset 2px 2px #373737, inset -2px -2px #fff; }
+  /* 툴팁 같은 태그 */
+  .tag { display:inline-block; font-size:12px; color:#ff55ff; background:#100010f0; border:2px solid #2d0a63; padding:0 8px; margin-bottom:8px; text-shadow:1px 1px 0 #3f153f; }
+
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:12px 14px; border-bottom:2px solid #8b8b8b; text-align:left; }
+  tr:last-child td { border:0; }
+  th { color:#555; }
+  ol.steps { padding-left:24px; margin:0; }
+  ol.steps li { margin:6px 0; }
+
+  form { display:grid; gap:14px; max-width:640px; }
+  label { display:grid; gap:6px; font-size:14px; }
+  /* 마크 입력창 */
+  input, select, textarea { background:#000; border:2px solid #a0a0a0; color:#fff; padding:10px 12px; font:inherit; outline:none; }
+  input:focus, select:focus, textarea:focus { border-color:#fff; }
+  textarea { min-height:140px; resize:vertical; }
+  #msg { min-height:1.5em; }
+  footer { text-align:center; font-size:13px; padding:28px; background:url(img/stone.png); background-size:64px; border-top:4px solid #000; }
+</style>
+</head>
+<body>
+<header><nav>
+  <b>⛏ 마크 외주</b>
+  <a href="#work">작업 분야</a><a href="#portfolio">포트폴리오</a><a href="#price">가격</a><a href="#order">의뢰하기</a>
+</nav></header>
+
+<section class="hero" style="max-width:none">
+  <span class="splash">의뢰 환영!</span>
+  <h1>마인크래프트 외주 제작<br>상상한 컨텐츠, 그대로</h1>
+  <p>플러그인 · 모드 · 스크립트 · 맵 · 모델링 — 방송 컨텐츠부터 서버 운영까지</p>
+  <a class="btn" href="#order">의뢰 신청하기</a>
+</section>
+
+<section id="work">
+  <h2>작업 분야</h2>
+  <div class="grid">
+    <div class="panel card"><h3><span class="slot">🔌</span>플러그인</h3><p>Paper / Spigot. 미니게임, 경제, GUI, 커스텀 아이템, 하이브리드(Mohist) 호환</p></div>
+    <div class="panel card"><h3><span class="slot">🧩</span>모드</h3><p>Fabric / Forge. 커스텀 HUD·화면, 몹, 코블몬 애드온, 서버-클라 연동</p></div>
+    <div class="panel card"><h3><span class="slot">📜</span>Skript</h3><p>컨텐츠용 스크립트 제작, 기존 스크립트 버그 수정·최적화</p></div>
+    <div class="panel card"><h3><span class="slot">🗺</span>맵 · 건축</h3><p>대형 맵 생성, 신전·마을·도시 schem, 컨셉 이미지 기반 건축</p></div>
+    <div class="panel card"><h3><span class="slot">🎨</span>모델 · 리소스팩</h3><p>Blockbench 모델·애니메이션, 커스텀 UI·아이템 텍스처</p></div>
+    <div class="panel card"><h3><span class="slot">🚀</span>런처 · 기타</h3><p>전용 런처, 웹 연동, 디스코드 연동, 음성 관련 기능</p></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2>포트폴리오</h2>
+  <!-- 사진은 card 맨 위에 <img src="img/사진.png" style="width:100%"> 추가 -->
+  <div class="grid">
+    <div class="panel card"><span class="tag">플러그인+모드</span><h3>늪지체스</h3><p>오토체스 장르 컨텐츠. 기물 80여 종, 시너지, 상점·라운드·동시 전투, 전용 HUD</p></div>
+    <div class="panel card"><span class="tag">플러그인+모드</span><h3>크리스마스 타이쿤</h3><p>컨베이어 벨트, 선물 제작 미니게임, 팀 업그레이드, NPC 주문</p></div>
+    <div class="panel card"><span class="tag">모드</span><h3>코블몬 통합 모드</h3><p>은행·상점·부동산·체육관·배지·길드·습격까지 한 모드로</p></div>
+    <div class="panel card"><span class="tag">맵</span><h3>초전설 신전 시리즈</h3><p>그란돈·가이오가·레쿠쟈 등 10여 종 대형 신전 맵과 석상</p></div>
+    <div class="panel card"><span class="tag">플러그인</span><h3>증강 선택</h3><p>3택1 증강 카드, 등급별 확률, 리소스팩 HUD</p></div>
+    <div class="panel card"><span class="tag">Skript</span><h3>추리 게임 최적화</h3><p>6천 줄 스크립트를 구조 정리·최적화, 직업 추가 1줄로</p></div>
+  </div>
+</section>
+
+<section id="price">
+  <h2>가격 안내</h2>
+  <div class="panel">
+    <table>
+      <tr><th>종류</th><th>예시</th><th>가격</th></tr>
+      <tr><td>간단 수정</td><td>버그 수정, 기능 1개 추가</td><td>XX,000원~</td></tr>
+      <tr><td>소형</td><td>미니게임 1종, 명령어·GUI 플러그인</td><td>XX,000원~</td></tr>
+      <tr><td>중형</td><td>방송 컨텐츠 1편 분량, 모드+플러그인 연동</td><td>XXX,000원~</td></tr>
+      <tr><td>대형</td><td>장기 서버 컨텐츠, 대형 맵·시스템</td><td>협의</td></tr>
+    </table>
+  </div>
+  <h2 style="margin-top:48px">진행 방식</h2>
+  <div class="panel">
+    <ol class="steps">
+      <li><b>의뢰 신청</b> — 아래 양식 작성</li>
+      <li><b>상담 · 견적</b> — 디스코드로 연락드려 내용 확정</li>
+      <li><b>선금 50%</b> 후 작업 시작</li>
+      <li><b>중간 확인 · 수정</b></li>
+      <li><b>완료 · 잔금</b> — 납품 후 1주일 무상 버그 수정</li>
+    </ol>
+  </div>
+</section>
+
+<section id="order">
+  <h2>의뢰 신청</h2>
+  <form id="f">
+    <label>디스코드 아이디 (연락받을 곳) *<input name="discord" required maxlength="100"></label>
+    <label>작업 종류 *
+      <select name="kind" required>
+        <option>플러그인</option><option>모드</option><option>Skript</option><option>맵 · 건축</option><option>모델 · 리소스팩</option><option>기타</option>
+      </select>
+    </label>
+    <label>마크 버전 / 서버 종류<input name="version" placeholder="예: 1.21.4 Paper, 1.20.1 Forge" maxlength="100"></label>
+    <label>예산<input name="budget" placeholder="예: 10만원 내외" maxlength="100"></label>
+    <label>희망 마감일<input name="due" type="date"></label>
+    <label>내용 *<textarea name="desc" required maxlength="1800" placeholder="어떤 컨텐츠인지, 꼭 필요한 기능, 참고 영상 링크 등"></textarea></label>
+    <button class="btn" type="submit">신청 보내기</button>
+    <div id="msg"></div>
+  </form>
+</section>
+
+<footer>© 마크 외주 · 마인크래프트 플러그인 · 모드 · 스크립트 제작 · 문의는 디스코드로<br>
+  <small>Mojang · Microsoft 와 관련 없는 개인 외주입니다.</small></footer>
+
+<script>
+// ponytail: 정적 사이트라 웹훅 주소가 페이지에 그대로 보임 → 스팸 가능. 문제되면 Cloudflare Worker 등 서버 하나 끼우기
+const WEBHOOK = "여기에_디스코드_웹훅_주소";
+
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const msg = document.getElementById("msg");
+  const btn = e.target.querySelector("button");
+  btn.disabled = true; msg.textContent = "보내는 중...";
+  try {
+    const r = await fetch(WEBHOOK, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        allowed_mentions: { parse: [] }, // 신청자가 @everyone 못 쓰게
+        embeds: [{
+          title: "📥 새 외주 의뢰 — " + d.kind,
+          color: 0x5dbb46,
+          fields: [
+            { name: "디스코드", value: d.discord, inline: true },
+            { name: "버전", value: d.version || "-", inline: true },
+            { name: "예산", value: d.budget || "-", inline: true },
+            { name: "마감", value: d.due || "-", inline: true },
+            { name: "내용", value: d.desc }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      })
+    });
+    if (!r.ok) throw new Error(r.status);
+    msg.textContent = "✅ 신청 완료! 디스코드로 연락드릴게요.";
+    e.target.reset();
+  } catch (err) {
+    msg.textContent = "❌ 전송 실패 (" + err.message + "). 잠시 후 다시 시도해 주세요.";
+  } finally {
+    btn.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
